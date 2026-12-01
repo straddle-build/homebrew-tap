@@ -41,6 +41,7 @@ jobs:
             # candidate commit) and audit its fully qualified names.
             tap=straddle-build/tap
             brew tap "$tap" "$GITHUB_WORKSPACE"
+            brew trust "$tap"
             test "$(git -C "$(brew --repo "$tap")" rev-parse HEAD)" = "$(git rev-parse HEAD)"
 
             formulae=()
